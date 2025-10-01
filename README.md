@@ -110,6 +110,31 @@ whisper --help
 See [tokenizer.py](https://github.com/openai/whisper/blob/main/whisper/tokenizer.py) for the list of all available languages.
 
 
+## Django web interface
+
+This repository now includes a lightweight Django project that exposes Whisper as a browser-based transcription tool.
+To run it locally:
+
+1. Install the project dependencies, including Django and the Whisper extras:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. Start the development server:
+
+   ```bash
+   cd webapp
+   python manage.py migrate  # creates the SQLite database used by Django
+   python manage.py runserver
+   ```
+
+3. Open <http://127.0.0.1:8000/> to upload audio files, choose a model size, and receive transcripts directly in the browser.
+
+The interface performs inference with the selected Whisper model on the server. Ensure the host has sufficient GPU/CPU resources
+before accepting large files or using bigger models.
+
+
 ## Python usage
 
 Transcription can also be performed within Python: 
